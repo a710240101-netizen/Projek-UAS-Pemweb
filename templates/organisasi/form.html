@@ -1,0 +1,1 @@
+{% extends "organisasi/base.html" %}{% block content %}<div class="form-panel"><h1>{{ judul }}</h1><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button class="btn">Simpan</button> <a href="javascript:history.back()">Kembali</a></form></div>{% endblock %}

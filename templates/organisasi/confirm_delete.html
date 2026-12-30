@@ -1,0 +1,1 @@
+{% extends "organisasi/base.html" %}{% block content %}<div class="form-panel"><h1>Konfirmasi Hapus</h1><p>Apakah Anda yakin ingin menghapus <b>{{ objek }}</b>?</p><form method="post">{% csrf_token %}<button class="btn btn-danger">Ya, Hapus</button> <a href="{% url kembali %}">Batal</a></form></div>{% endblock %}

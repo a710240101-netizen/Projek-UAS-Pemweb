@@ -1,0 +1,108 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>
+        {% block title %}
+        HMP PTI | Himpunan Mahasiswa Pendidikan Teknik Informatika
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet" href="{% static 'organisasi/style.css' %}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <!-- LOGO DAN NAMA ORGANISASI -->
+        <a class="brand" href="{% url 'home' %}">
+
+            <div class="brand-logo">
+                <img
+                    src="{% static 'organisasi/logo hmp crop.png' %}"
+                    alt="Logo HMP PTI"
+                >
+            </div>
+
+            <div class="brand-text">
+                <span class="brand-name">HMP PTI</span>
+                <span class="brand-description">
+                    Pendidikan Teknik Informatika
+                </span>
+            </div>
+
+        </a>
+
+        <!-- NAVIGASI -->
+        <nav class="main-nav">
+
+            <a href="{% url 'home' %}">Beranda</a>
+            <a href="{% url 'about' %}">Tentang</a>
+            <a href="{% url 'berita_list' %}">Berita</a>
+            <a href="{% url 'program_list' %}">Program Kerja</a>
+            <a href="{% url 'galeri_list' %}">Galeri</a>
+            <a href="{% url 'kontak' %}">Kontak</a>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+
+                <form class="inline" method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="nav-button" type="submit">
+                        Logout
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Daftar</a>
+
+            {% endif %}
+
+        </nav>
+
+    </header>
+
+
+    <!-- KONTEN UTAMA -->
+    <main class="container">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <p>
+            © {% now "Y" %} HMP PTI.
+            Himpunan Mahasiswa Program Studi Pendidikan Teknik Informatika.
+        </p>
+
+        <p class="footer-description">
+            Bersama Bertumbuh, Bersama Berdampak.
+        </p>
+
+    </footer>
+
+</body>
+</html>

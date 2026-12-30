@@ -1,0 +1,3 @@
+Masukkan aset gambar HMP PTI ke folder ini:
+- fotbar.jpeg
+- logo hmp crop.png

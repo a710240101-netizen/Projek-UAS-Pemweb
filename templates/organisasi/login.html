@@ -1,0 +1,1 @@
+{% extends "organisasi/base.html" %}{% block content %}<div class="form-panel"><h1>Login Pengurus</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Login</button></form><p>Belum punya akun? <a href="{% url 'register' %}">Daftar di sini</a>.</p></div>{% endblock %}

@@ -1,0 +1,45 @@
+
+{% extends "organisasi/base.html" %}
+{% load static %}
+
+{% block title %}
+Beranda | HMP PTI
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <!-- LOGO HMP PTI -->
+    <img
+        src="{% static 'organisasi/logo hmp crop.png' %}"
+        alt="Logo HMP PTI"
+        class="hero-logo"
+    >
+
+    <!-- LABEL -->
+    <p class="eyebrow">
+        HIMPUNAN MAHASISWA
+    </p>
+
+    <!-- JUDUL -->
+    <h1>
+        PROGRAM STUDI
+        <br>
+        <span>PENDIDIKAN TEKNIK INFORMATIKA</span>
+    </h1>
+
+    <!-- DESKRIPSI -->
+    <p class="hero-description">
+        Ruang untuk bertumbuh, berkolaborasi, berkarya, dan memberikan dampak positif bersama.
+    </p>
+
+    <!-- BUTTON -->
+    <a class="btn" href="{% url 'about' %}">
+        Kenali HMP PTI
+    </a>
+
+</section>
+
+{% endblock %}

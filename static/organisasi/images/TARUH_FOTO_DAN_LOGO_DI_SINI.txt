@@ -1,0 +1,4 @@
+Letakkan dua file gambar milik kelompok di folder ini dengan nama persis:
+1. fotbar.png (foto bersama untuk background landing page)
+2. logo hmp crop.png (logo HMP PTI untuk header dan hero)
+Jangan ubah nama file karena template memanggil nama tersebut.
